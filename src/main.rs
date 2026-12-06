@@ -1,5 +1,6 @@
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
+const ADDR: &str = "0.0.0.0:3000";
 
 fn route(request: &str) -> (&'static str, &'static str) {
     if request.starts_with("GET /health ") {
@@ -30,8 +31,8 @@ fn handle(mut stream: TcpStream) {
 }
 
 fn main() {
-    let listener = TcpListener::bind("0.0.0.0:3000").unwrap();
-    println!("Listening on http://0.0.0.0:3000");
+    let listener = TcpListener::bind(ADDR).unwrap();
+    println!("Listening on http://{}", ADDR);
 
     for stream in listener.incoming() {
         if let Ok(stream) = stream {
