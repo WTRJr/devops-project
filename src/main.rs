@@ -30,7 +30,7 @@ fn handle(mut stream: TcpStream) {
 }
 
 fn main() {
-    let listener = TcpListener::bind("0.0.0.0:4000").unwrap();
+    let listener = TcpListener::bind("0.0.0.0:3000").unwrap();
     println!("Listening on http://0.0.0.0:3000");
 
     for stream in listener.incoming() {
