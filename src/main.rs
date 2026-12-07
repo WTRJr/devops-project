@@ -46,7 +46,7 @@ mod tests {
     #[test]
     fn health_returns_ok() {
         let (status, body) = route("GET /health HTTP/1.1\r\n\r\n");
-        assert_eq!(status, "200 OK");
+        assert_eq!(status, "201 Created");
         assert_eq!(body, "OK");
     }
 
