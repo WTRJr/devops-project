@@ -23,7 +23,7 @@ fn handle(mut stream: TcpStream) {
         "HTTP/1.1 {}\r\nContent-Length: {}\r\nContent-Type: text/plain\r\nConnection: close\r\n\r\n{}",
         status,
         body.len(),
-                           body
+        body
     );
     let _ = stream.write_all(response.as_bytes());
 
@@ -34,16 +34,10 @@ fn main() {
     let listener = TcpListener::bind(ADDR).unwrap();
     println!("Listening on http://{}", ADDR);
 
-    for stream in listener.incoming() {
-        if let Ok(stream) = stream {
-            handle(stream);
-        }
+    for stream in listener.incoming().flatten() {
+        handle(stream);
     }
 }
-
-
-
-
 
 #[cfg(test)]
 mod tests {

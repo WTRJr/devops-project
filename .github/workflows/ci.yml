@@ -1,0 +1,24 @@
+name: CI_workflow
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test_then_build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Format check
+        run: cargo fmt --check
+
+      - name: Lint
+        run: cargo clippy -- -D warnings
+
+      - name: Tests
+        run: cargo test --locked
+
+      - name: Build image
+        run: docker build -t myapp:${{ github.sha }} .
