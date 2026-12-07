@@ -10,3 +10,5 @@ USER appuser
 COPY --from=build_stageee /app/target/release/devops-project /usr/local/bin/devops-project
 EXPOSE 3000
 CMD ["devops-project"]
+
+# line modified to create a conflict
