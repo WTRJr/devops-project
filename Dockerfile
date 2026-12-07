@@ -11,4 +11,4 @@ COPY --from=build_stageee /app/target/release/devops-project /usr/local/bin/devo
 EXPOSE 3000
 CMD ["devops-project"]
 
-# comment to create a merge conflict
+# line modified to create a conflict
